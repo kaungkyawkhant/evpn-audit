@@ -1,0 +1,30 @@
+auto lo
+iface lo inet loopback
+    address 10.255.0.1/32
+    vxlan-local-tunnelip 10.255.0.1
+
+# Uplinks to spine1 and spine2 (BGP unnumbered, no IPs)
+auto swp1
+iface swp1
+
+auto swp2
+iface swp2
+
+# Access port to host1 in VLAN 10
+auto swp3
+iface swp3
+    bridge-access 10
+
+# VXLAN device for VNI 1000, mapped to VLAN 10
+auto vni1000
+iface vni1000
+    vxlan-id 1000
+    bridge-access 10
+    bridge-learning off
+
+auto br_default
+iface br_default
+    bridge-vlan-aware yes
+    bridge-ports swp3 vni1000
+    bridge-vids 10
+    bridge-pvid 1

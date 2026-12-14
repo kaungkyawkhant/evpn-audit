@@ -1,0 +1,31 @@
+---
+leaf1:
+    username: 
+    password: 
+    platform: cumulus_cvx
+    hostname: 172.20.20.6
+leaf2:
+    username: 
+    password: 
+    platform: cumulus_cvx
+    hostname: 172.20.20.7
+spine1:
+    username: 
+    password: 
+    platform: cumulus_cvx
+    hostname: 172.20.20.2
+spine2:
+    username: 
+    password: 
+    platform: cumulus_cvx
+    hostname: 172.20.20.3
+host1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+host2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5

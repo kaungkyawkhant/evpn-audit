@@ -1,0 +1,58 @@
+# EVPN VXLAN lab: 2 spines, 2 leaves (Cumulus VX 5.3), 2 Linux hosts
+# Underlay: eBGP unnumbered. Overlay: BGP EVPN on the same sessions.
+# VLAN 10 <-> VNI 1000, route target 65000:1000
+name: evpn-fabric
+
+topology:
+  kinds:
+    cumulus_cvx:
+      image: networkop/cx:5.3.0
+      runtime: docker
+  nodes:
+    spine1:
+      kind: cumulus_cvx
+      binds:
+        - configs/spine1/interfaces:/etc/network/interfaces
+        - configs/spine1/frr.conf:/etc/frr/frr.conf
+        - configs/daemons:/etc/frr/daemons
+    spine2:
+      kind: cumulus_cvx
+      binds:
+        - configs/spine2/interfaces:/etc/network/interfaces
+        - configs/spine2/frr.conf:/etc/frr/frr.conf
+        - configs/daemons:/etc/frr/daemons
+    leaf1:
+      kind: cumulus_cvx
+      binds:
+        - configs/leaf1/interfaces:/etc/network/interfaces
+        - configs/leaf1/frr.conf:/etc/frr/frr.conf
+        - configs/daemons:/etc/frr/daemons
+    leaf2:
+      kind: cumulus_cvx
+      binds:
+        - configs/leaf2/interfaces:/etc/network/interfaces
+        - configs/leaf2/frr.conf:/etc/frr/frr.conf
+        - configs/daemons:/etc/frr/daemons
+
+    host1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 address aa:c1:ab:00:00:01
+        - ip link set eth1 up
+        - ip addr add 192.168.10.1/24 dev eth1
+    host2:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 address aa:c1:ab:00:00:02
+        - ip link set eth1 up
+        - ip addr add 192.168.10.2/24 dev eth1
+
+  links:
+    - endpoints: ["leaf1:swp1", "spine1:swp1"]
+    - endpoints: ["leaf1:swp2", "spine2:swp1"]
+    - endpoints: ["leaf2:swp1", "spine1:swp2"]
+    - endpoints: ["leaf2:swp2", "spine2:swp2"]
+    - endpoints: ["host1:eth1", "leaf1:swp3"]
+    - endpoints: ["host2:eth1", "leaf2:swp3"]

@@ -1,0 +1,9 @@
+auto lo
+iface lo inet loopback
+    address 10.255.0.102/32
+
+auto swp1
+iface swp1
+
+auto swp2
+iface swp2

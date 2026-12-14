@@ -1,0 +1,314 @@
+{
+  "name": "evpn-fabric",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-e6bbeeb2c691",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "host1": {
+      "index": "0",
+      "shortname": "host1",
+      "longname": "clab-evpn-fabric-host1",
+      "fqdn": "host1.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/host1",
+      "kind": "linux",
+      "image": "alpine:3.20",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/host1",
+        "clab-node-longname": "clab-evpn-fabric-host1",
+        "clab-node-name": "host1",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    },
+    "host2": {
+      "index": "1",
+      "shortname": "host2",
+      "longname": "clab-evpn-fabric-host2",
+      "fqdn": "host2.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/host2",
+      "kind": "linux",
+      "image": "alpine:3.20",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/host2",
+        "clab-node-longname": "clab-evpn-fabric-host2",
+        "clab-node-name": "host2",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf1": {
+      "index": "2",
+      "shortname": "leaf1",
+      "longname": "clab-evpn-fabric-leaf1",
+      "fqdn": "leaf1.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/leaf1",
+      "kind": "cumulus_cvx",
+      "image": "networkop/cx:5.3.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "cumulus_cvx",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/leaf1",
+        "clab-node-longname": "clab-evpn-fabric-leaf1",
+        "clab-node-name": "leaf1",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf2": {
+      "index": "3",
+      "shortname": "leaf2",
+      "longname": "clab-evpn-fabric-leaf2",
+      "fqdn": "leaf2.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/leaf2",
+      "kind": "cumulus_cvx",
+      "image": "networkop/cx:5.3.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "cumulus_cvx",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/leaf2",
+        "clab-node-longname": "clab-evpn-fabric-leaf2",
+        "clab-node-name": "leaf2",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine1": {
+      "index": "4",
+      "shortname": "spine1",
+      "longname": "clab-evpn-fabric-spine1",
+      "fqdn": "spine1.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/spine1",
+      "kind": "cumulus_cvx",
+      "image": "networkop/cx:5.3.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "cumulus_cvx",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/spine1",
+        "clab-node-longname": "clab-evpn-fabric-spine1",
+        "clab-node-name": "spine1",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine2": {
+      "index": "5",
+      "shortname": "spine2",
+      "longname": "clab-evpn-fabric-spine2",
+      "fqdn": "spine2.evpn-fabric.io",
+      "group": "",
+      "labdir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/spine2",
+      "kind": "cumulus_cvx",
+      "image": "networkop/cx:5.3.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "master",
+        "clab-mgmt-net-bridge": "br-e6bbeeb2c691",
+        "clab-node-group": "",
+        "clab-node-kind": "cumulus_cvx",
+        "clab-node-lab-dir": "/home/netadmim/lab1/evpn-fabric/clab-evpn-fabric/spine2",
+        "clab-node-longname": "clab-evpn-fabric-spine2",
+        "clab-node-name": "spine2",
+        "clab-node-type": "",
+        "clab-owner": "netadmim",
+        "clab-topo-file": "/home/netadmim/lab1/evpn-fabric/evpn-fabric.clab.yml",
+        "containerlab": "evpn-fabric"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf1",
+          "interface": "swp1",
+          "mac": "aa:c1:ab:de:e3:8a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "spine1",
+          "interface": "swp1",
+          "mac": "aa:c1:ab:06:23:49",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf1",
+          "interface": "swp2",
+          "mac": "aa:c1:ab:a6:7c:e5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "spine2",
+          "interface": "swp1",
+          "mac": "aa:c1:ab:f0:29:0c",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf2",
+          "interface": "swp1",
+          "mac": "aa:c1:ab:f5:15:bc",
+          "peer": "z"
+        },
+        "z": {
+          "node": "spine1",
+          "interface": "swp2",
+          "mac": "aa:c1:ab:7e:4b:2a",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf2",
+          "interface": "swp2",
+          "mac": "aa:c1:ab:ec:4c:61",
+          "peer": "z"
+        },
+        "z": {
+          "node": "spine2",
+          "interface": "swp2",
+          "mac": "aa:c1:ab:88:49:77",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b5:7d:7e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf1",
+          "interface": "swp3",
+          "mac": "aa:c1:ab:17:e7:83",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "host2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fa:65:61",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf2",
+          "interface": "swp3",
+          "mac": "aa:c1:ab:9d:b3:96",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

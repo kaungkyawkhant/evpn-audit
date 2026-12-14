@@ -1,0 +1,10 @@
+fabric: evpn-fabric
+leaves:
+  leaf1: {asn: 65101, vtep: 10.255.0.1, evpn_peers: [spine1, spine2]}
+  leaf2: {asn: 65102, vtep: 10.255.0.2, evpn_peers: [spine1, spine2]}
+vnis:
+  - {vni: 1000, vlan: 10, route_target: "65000:1000"}
+hosts:
+  host1: {leaf: leaf1, mac: "aa:c1:ab:00:00:01"}
+  host2: {leaf: leaf2, mac: "aa:c1:ab:00:00:02"}
+
